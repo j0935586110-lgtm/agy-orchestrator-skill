@@ -1,0 +1,6 @@
+interface:
+  display_name: "agy Orchestrator"
+  short_description: "Async headless coding, review, UI audit & worktree orchestration for Antigravity CLI (agy)."
+  default_prompt: "Use agy-orchestrator to dispatch or manage a headless Antigravity CLI (agy) task."
+policy:
+  allow_implicit_invocation: true

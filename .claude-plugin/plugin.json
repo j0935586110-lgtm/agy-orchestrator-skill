@@ -1,0 +1,12 @@
+{
+  "name": "agy-orchestrator-skill",
+  "version": "1.0.0",
+  "description": "Production-grade headless orchestration skills and zero-dependency async runner for Antigravity CLI (agy).",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/j0935586110-lgtm/agy-orchestrator-skill",
+  "skills": [
+    "./skills/agy-orchestrator",
+    "./skills/agy-review",
+    "./skills/agy-setup"
+  ]
+}

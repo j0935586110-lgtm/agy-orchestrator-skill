@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate JSON manifests & SKILL.md frontmatter
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          for jf in [
+              ".claude-plugin/plugin.json",
+              ".claude-plugin/marketplace.json",
+              ".codex-plugin/plugin.json",
+              "skills.sh.json",
+          ]:
+              json.loads(Path(jf).read_text(encoding="utf-8"))
+              print(f"OK JSON: {jf}")
+
+          for skill_dir in sorted(Path("skills").iterdir()):
+              if not skill_dir.is_dir():
+                  continue
+              sm = skill_dir / "SKILL.md"
+              assert sm.exists(), f"Missing {sm}"
+              text = sm.read_text(encoding="utf-8")
+              assert text.startswith("---\n"), f"{sm} missing YAML frontmatter"
+              fm = text.split("---\n", 2)[1]
+              assert f"name: {skill_dir.name}" in fm, f"{sm} name must match dir {skill_dir.name}"
+              assert "license: Apache-2.0" in fm, f"{sm} missing Apache-2.0 license"
+              print(f"OK SKILL: {skill_dir.name}")
+          PY
+      - name: Run agy-runner unit & mock E2E tests
+        run: python3 -m unittest discover -s tests -v

@@ -1,0 +1,23 @@
+{
+  "name": "agy-orchestrator-marketplace",
+  "owner": {
+    "name": "j0935586110-lgtm"
+  },
+  "metadata": {
+    "description": "Open-source headless orchestration skills and async runner for Antigravity CLI (agy)."
+  },
+  "plugins": [
+    {
+      "name": "agy-orchestrator-skill",
+      "source": "./",
+      "description": "Headless coding, adversarial review, UI audit, batch LLM-as-judge, and async git-worktree runner for agy.",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "skills": [
+        "./skills/agy-orchestrator",
+        "./skills/agy-review",
+        "./skills/agy-setup"
+      ]
+    }
+  ]
+}

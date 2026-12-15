@@ -1,0 +1,10 @@
+{
+  "name": "agy-orchestrator-skill",
+  "description": "Production-grade headless orchestration skills and async runner for Antigravity CLI (agy).",
+  "license": "Apache-2.0",
+  "skills": [
+    "skills/agy-orchestrator",
+    "skills/agy-review",
+    "skills/agy-setup"
+  ]
+}
